@@ -1,0 +1,28 @@
+# Dependencies and build
+node_modules
+dist
+release
+
+# Environment and secrets (never commit real keys)
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+!.env.example
+
+# Lock file (optional: remove this line if you want reproducible installs)
+# package-lock.json
+
+# TypeScript
+*.tsbuildinfo
+
+# OS and editors
+.DS_Store
+Thumbs.db
+*.log
+.idea
+.vscode
+*.swp
+*.swo

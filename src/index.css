@@ -1,0 +1,51 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Default theme - Ocean (overridden by ThemeProvider) */
+  --color-bg: #e8f4f8;
+  --color-surface: #ffffff;
+  --color-text: #1a3a42;
+  --color-text-muted: #5a7a82;
+  --color-primary: #0d9488;
+  --color-primary-hover: #0f766e;
+  --color-accent: #f59e0b;
+  --color-accent-hover: #d97706;
+  --color-border: #a7c4cc;
+  --color-bead-upper: #0d9488;
+  --color-bead-lower: #14b8a6;
+  --color-rod: #1e3a42;
+  --color-bar: #0f766e;
+  --font-sans: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --radius: 12px;
+  --touch-min: 44px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+}
+
+a {
+  color: var(--color-primary);
+}

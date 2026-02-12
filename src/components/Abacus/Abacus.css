@@ -1,0 +1,160 @@
+.abacus {
+  --bead-size: min(44px, 10vw);
+  --rod-width: 4px;
+  --bar-height: 10px;
+  --slot-gap: 3px;
+  --slot-height: calc(var(--bead-size) + var(--slot-gap));
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 20px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border: 2px solid var(--color-border);
+}
+
+.abacus__value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+  min-height: 2rem;
+}
+
+.abacus__frame {
+  display: flex;
+  gap: 6px;
+  position: relative;
+}
+
+.abacus__rod {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--bead-size);
+  min-width: var(--bead-size);
+}
+
+.abacus__rod-column {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Rod line runs through the full column (visual track) */
+.abacus__rod-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: var(--rod-width);
+  background: var(--color-rod);
+  border-radius: 3px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Upper track: beads above the bar */
+.abacus__upper-track {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.abacus__lower-track {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Bead slot container - provides height so beads can slide within */
+.abacus__bead-slots {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+.abacus__bar {
+  width: 100%;
+  height: var(--bar-height);
+  background: var(--color-bar);
+  border-radius: 3px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+/* Individual bead - positioned in slot, draggable */
+.abacus__bead {
+  position: absolute;
+  left: 50%;
+  margin-left: calc(var(--bead-size) / -2);
+  width: var(--bead-size);
+  height: var(--bead-size);
+  min-width: var(--bead-size);
+  min-height: var(--bead-size);
+  border-radius: 50%;
+  cursor: grab;
+  transition: top 0.2s ease-out;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  z-index: 1;
+  touch-action: none;
+  user-select: none;
+}
+
+.abacus__bead:active {
+  cursor: grabbing;
+}
+
+.abacus__bead--dragging {
+  transition: none;
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.abacus__bead--upper {
+  background: radial-gradient(circle at 30% 30%, var(--color-bead-upper), color-mix(in srgb, var(--color-bead-upper) 85%, black));
+  box-shadow: inset 0 -2px 4px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.abacus__bead--lower {
+  background: radial-gradient(circle at 30% 30%, var(--color-bead-lower), color-mix(in srgb, var(--color-bead-lower) 85%, black));
+  box-shadow: inset 0 -2px 4px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.abacus__bead--active {
+  box-shadow: inset 0 -2px 4px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.1), 0 0 0 2px var(--color-accent);
+}
+
+.abacus__reset {
+  margin-top: 20px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-height: var(--touch-min);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.abacus__reset:hover {
+  background: var(--color-primary-hover);
+}
+
+.abacus__reset:active {
+  transform: scale(0.98);
+}
